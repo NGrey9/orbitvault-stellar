@@ -1,0 +1,161 @@
+{
+  "network": "Stellar Testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "contractId": "CAZH7AMCADTSOJXQOBJPBFK2COLWDWFVJE6I4BISAXZOWLRHZEN2PAJ6",
+  "contractExplorerUrl": "https://stellar.expert/explorer/testnet/contract/CAZH7AMCADTSOJXQOBJPBFK2COLWDWFVJE6I4BISAXZOWLRHZEN2PAJ6",
+  "wasmHash": "7d6d1a7227acb1a547966b2c1d3a826d76cf0b43bc8d447339b78374bdc4cda8",
+  "tokenId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "xlmSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "tokenSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "latestLedger": 6274762,
+  "deployedAt": "2026-12-16T05:04:27.240Z",
+  "accounts": {
+    "owner": "GA4JZTXY7QY4N7J44AVXECVEYNRXOQIRD3GL7GOKOVUYQLRLKYAJDIZC",
+    "agent": "GDI2DPPSK5BYLA6UFMKGSMGU27KTK24ZBVCYI37DP5OPMYFLZM2FGJE6",
+    "provider": "GCUYZIKCSG2NW3C2UFP7HZKAA4VA3W6RGA6MCMRE2AV5LBFNX5BVDLK4",
+    "rogue": "GBQDCENEXEBO2NIMVDAL2LSUJQ6Y7HCXCQMXG6ITG23VU5AJVDCZAAAE",
+    "explorerUrls": {
+      "owner": "https://stellar.expert/explorer/testnet/account/GA4JZTXY7QY4N7J44AVXECVEYNRXOQIRD3GL7GOKOVUYQLRLKYAJDIZC",
+      "agent": "https://stellar.expert/explorer/testnet/account/GDI2DPPSK5BYLA6UFMKGSMGU27KTK24ZBVCYI37DP5OPMYFLZM2FGJE6",
+      "provider": "https://stellar.expert/explorer/testnet/account/GCUYZIKCSG2NW3C2UFP7HZKAA4VA3W6RGA6MCMRE2AV5LBFNX5BVDLK4"
+    }
+  },
+  "policy": {
+    "depositStroops": "500000000",
+    "perTxCapStroops": "100000000",
+    "windowCapStroops": "250000000",
+    "windowLedgers": 200,
+    "expiresAtLedger": 6324757
+  },
+  "escrowProof": {
+    "escrowId": "1",
+    "amountStroops": "70000000",
+    "taskHash": "ca803fd61c7ef1cf8e38175d53f878031e09de7fb67dfcf599edf34c33375541",
+    "expectedProofHash": "3ae102acbdd5283c6faa811f01db4f4ad501fe384181ebc529fa75f2db00cf26",
+    "deadlineLedger": 6276759,
+    "verifiedOnChain": true
+  },
+  "finalVaultState": {
+    "owner": "GA4JZTXY7QY4N7J44AVXECVEYNRXOQIRD3GL7GOKOVUYQLRLKYAJDIZC",
+    "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "balanceStroops": "380000000",
+    "reservedStroops": "0",
+    "availableStroops": "380000000",
+    "frozen": false,
+    "paymentCount": 1,
+    "escrowCount": 1
+  },
+  "transactions": [
+    {
+      "label": "upload_wasm",
+      "action": "upload_wasm",
+      "status": "CONFIRMED",
+      "txHash": "4eab496d47e97891bfb2a4e92aa52ae2926ae6703e886a86de48241ad76c0f16",
+      "ledger": 6274754,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4eab496d47e97891bfb2a4e92aa52ae2926ae6703e886a86de48241ad76c0f16"
+    },
+    {
+      "label": "create_contract",
+      "action": "create_contract",
+      "status": "CONFIRMED",
+      "txHash": "2fdf8d1b65d59cb21579ab36370358c6827eb96459960c1965535c03e32ae97a",
+      "ledger": 6274755,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2fdf8d1b65d59cb21579ab36370358c6827eb96459960c1965535c03e32ae97a"
+    },
+    {
+      "label": "initialize",
+      "action": "initialize",
+      "status": "CONFIRMED",
+      "txHash": "5cf10c50f1b33844f34175b39a982735972a6a7bfd660e50f8271406c3c674bc",
+      "ledger": 6274756,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/5cf10c50f1b33844f34175b39a982735972a6a7bfd660e50f8271406c3c674bc"
+    },
+    {
+      "label": "deposit_50_xlm",
+      "action": "deposit_50_xlm",
+      "status": "CONFIRMED",
+      "txHash": "4fd48cee425285514636f731c76073b8ff709fb63db418cd004d3fc23569b478",
+      "ledger": 6274757,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4fd48cee425285514636f731c76073b8ff709fb63db418cd004d3fc23569b478"
+    },
+    {
+      "label": "register_session",
+      "action": "register_session",
+      "status": "CONFIRMED",
+      "txHash": "46437eef1a30e11d3f65829dee96d75eaaf2d27c4c4acf402f956aaf4e64f430",
+      "ledger": 6274758,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/46437eef1a30e11d3f65829dee96d75eaaf2d27c4c4acf402f956aaf4e64f430"
+    },
+    {
+      "label": "proof_1_pay_direct_5_xlm",
+      "action": "proof_1_pay_direct_5_xlm",
+      "status": "CONFIRMED",
+      "txHash": "9edd67b2583a125962114ba17deb39dcfb71000891682c9c7b0fcb44665664b6",
+      "ledger": 6274759,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9edd67b2583a125962114ba17deb39dcfb71000891682c9c7b0fcb44665664b6"
+    },
+    {
+      "label": "proof_2_create_escrow_7_xlm",
+      "action": "proof_2_create_escrow_7_xlm",
+      "status": "CONFIRMED",
+      "txHash": "61a9f3bc8c203c413670ce9c4b4e3cb5af679506cdc5016900c53ca06c2c5a4d",
+      "ledger": 6274760,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/61a9f3bc8c203c413670ce9c4b4e3cb5af679506cdc5016900c53ca06c2c5a4d"
+    },
+    {
+      "label": "proof_3_settle_escrow_by_preimage",
+      "action": "proof_3_settle_escrow_by_preimage",
+      "status": "CONFIRMED",
+      "txHash": "b164c1abb6bfe8fd683bfb4300491dc3be4acecf3476a8ad7dda97dd3996af7c",
+      "ledger": 6274761,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b164c1abb6bfe8fd683bfb4300491dc3be4acecf3476a8ad7dda97dd3996af7c"
+    },
+    {
+      "label": "proof_5_revoke_session_kill_switch",
+      "action": "proof_5_revoke_session_kill_switch",
+      "status": "CONFIRMED",
+      "txHash": "9843bfadac9393b8a4206d24f5803093832eaf93bf6c5fd836c8f01d6c96dee4",
+      "ledger": 6274762,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9843bfadac9393b8a4206d24f5803093832eaf93bf6c5fd836c8f01d6c96dee4"
+    }
+  ],
+  "simulations": [
+    {
+      "label": "proof_4a_reject_per_tx_cap_50_xlm",
+      "expectedError": "Error(Contract, #10) (PerTxCapExceeded)",
+      "errorCode": 10,
+      "errorName": "PerTxCapExceeded",
+      "expectedErrorCode": 10,
+      "expectedErrorName": "PerTxCapExceeded",
+      "description": "Soroban RPC rejected invocation with Error(Contract, #10) (PerTxCapExceeded)",
+      "rpcError": "HostError: Error(Contract, #10)",
+      "blocked": true,
+      "ledger": 6274761
+    },
+    {
+      "label": "proof_4b_reject_rogue_recipient",
+      "expectedError": "Error(Contract, #12) (RecipientNotAllowed)",
+      "errorCode": 12,
+      "errorName": "RecipientNotAllowed",
+      "expectedErrorCode": 12,
+      "expectedErrorName": "RecipientNotAllowed",
+      "description": "Soroban RPC rejected invocation with Error(Contract, #12) (RecipientNotAllowed)",
+      "rpcError": "HostError: Error(Contract, #12)",
+      "blocked": true,
+      "ledger": 6274761
+    },
+    {
+      "label": "proof_5_reject_revoked_session",
+      "expectedError": "Error(Contract, #8) (SessionRevoked)",
+      "errorCode": 8,
+      "errorName": "SessionRevoked",
+      "expectedErrorCode": 8,
+      "expectedErrorName": "SessionRevoked",
+      "description": "Soroban RPC rejected invocation with Error(Contract, #8) (SessionRevoked)",
+      "rpcError": "HostError: Error(Contract, #8)",
+      "blocked": true,
+      "ledger": 6274762
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "orbitvault-stellar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "On-chain policy-enforced AI agent treasury, delegated session keys, and SHA-256 hash-locked x402 delivery escrow on Stellar Soroban",
+  "type": "module",
+  "workspaces": [
+    "packages/gateway",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:gateway": "npm --workspace packages/gateway run dev",
+    "dev:web": "npm --workspace apps/web run dev",
+    "build": "npm --workspace apps/web run build",
+    "build:contract": "cargo build --target wasm32v1-none --release -p orbit-vault",
+    "test:contract": "cargo test --workspace",
+    "clippy:contract": "cargo clippy --workspace --all-targets -- -D warnings",
+    "test:gateway": "npm --workspace packages/gateway test",
+    "test:web": "npm --workspace apps/web test",
+    "test": "npm run test:gateway && npm run test:web",
+    "deploy:testnet": "node scripts/deploy-testnet.mjs",
+    "verify:all": "npm run test:contract && npm run clippy:contract && npm run test && npm run build"
+  }
+}

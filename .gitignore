@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+dist/
+build/
+.next/
+coverage/
+
+# Rust / Soroban build outputs
+target/
+*.wasm
+
+# Environment & secrets (NEVER commit secret keys!)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+deployments/local-keys.json
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
