@@ -401,23 +401,26 @@ export function OrbitalVaultCanvas(props: OrbitalVaultCanvasProps) {
     renderer.setSize(initialWidth, initialHeight, false);
 
     const camera = new THREE.PerspectiveCamera(44, initialWidth / initialHeight, 0.1, 120);
-    const sphericalTarget = { theta: 0.52, phi: 1.04, radius: 11.4 };
+    const getBaseRadius = (w: number) => (w < 540 ? 15.8 : 13.8);
+    const getLookAtY = (w: number) => (w < 540 ? -0.75 : -0.15);
+    let currentLookAtY = getLookAtY(initialWidth);
+    const sphericalTarget = { theta: 0.52, phi: 1.07, radius: getBaseRadius(initialWidth) };
     const sphericalCurrent = { ...sphericalTarget };
     const pointerParallax = { x: 0, y: 0 };
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.72);
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.62);
     scene.add(ambientLight);
 
-    const coreLight = new THREE.PointLight(0x38bdf8, 4.4, 24);
+    const coreLight = new THREE.PointLight(0x38bdf8, 2.5, 22);
     coreLight.position.set(0, 0, 0);
     scene.add(coreLight);
 
-    const keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xe0f2fe, 1.15);
     keyLight.position.set(8, 12, 9);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.65);
     rimLight.position.set(-9, -4, -8);
     scene.add(rimLight);
 
@@ -481,21 +484,33 @@ export function OrbitalVaultCanvas(props: OrbitalVaultCanvasProps) {
 
     const coreGeo = new THREE.IcosahedronGeometry(0.95, 1);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x0ea5e9,
-      emissive: 0x38bdf8,
-      emissiveIntensity: 0.65,
-      metalness: 0.68,
-      roughness: 0.22,
+      color: 0x075985,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 0.32,
+      metalness: 0.52,
+      roughness: 0.28,
+      transparent: true,
+      opacity: 0.88,
       flatShading: true,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     vaultCoreGroup.add(coreMesh);
 
-    const innerShellGeo = new THREE.IcosahedronGeometry(1.24, 2);
+    const coreEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(coreGeo),
+      new THREE.LineBasicMaterial({
+        color: 0x7dd3fc,
+        transparent: true,
+        opacity: 0.55,
+      }),
+    );
+    coreMesh.add(coreEdges);
+
+    const innerShellGeo = new THREE.IcosahedronGeometry(1.22, 2);
     const innerShellMat = new THREE.MeshBasicMaterial({
       color: 0x38bdf8,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.08,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -919,9 +934,11 @@ export function OrbitalVaultCanvas(props: OrbitalVaultCanvasProps) {
     sceneApiRef.current = {
       triggerImpulse,
       resetCamera: () => {
+        const w = container.clientWidth || initialWidth;
         sphericalTarget.theta = 0.52;
-        sphericalTarget.phi = 1.04;
-        sphericalTarget.radius = 11.4;
+        sphericalTarget.phi = 1.07;
+        sphericalTarget.radius = getBaseRadius(w);
+        currentLookAtY = getLookAtY(w);
       },
     };
 
@@ -985,6 +1002,8 @@ export function OrbitalVaultCanvas(props: OrbitalVaultCanvasProps) {
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
+          currentLookAtY = getLookAtY(w);
+          sphericalTarget.radius = getBaseRadius(w);
         }
       });
       resizeObserver.observe(container);
@@ -1029,7 +1048,7 @@ export function OrbitalVaultCanvas(props: OrbitalVaultCanvasProps) {
         sphericalCurrent.radius * Math.cos(sphericalCurrent.phi),
         sphericalCurrent.radius * Math.sin(sphericalCurrent.phi) * Math.cos(sphericalCurrent.theta),
       );
-      camera.lookAt(0, -0.1, 0);
+      camera.lookAt(0, currentLookAtY, 0);
 
       // Rotate starfield subtly
       starfield.rotation.y += dt * 0.012;
@@ -1055,8 +1074,8 @@ export function OrbitalVaultCanvas(props: OrbitalVaultCanvasProps) {
       }
       coreMat.emissive.copy(scratchCoreColor);
       coreMat.emissiveIntensity =
-        (live.frozen ? 0.75 + Math.sin(now * 5.2) * 0.22 : 0.62 + Math.sin(now * 2.4) * 0.1) +
-        corePulseStrength * 0.9;
+        (live.frozen ? 0.52 + Math.sin(now * 5.2) * 0.16 : 0.3 + Math.sin(now * 2.4) * 0.06) +
+        corePulseStrength * 0.42;
       coreLight.color.copy(scratchCoreColor);
       innerShellMat.color.copy(scratchCoreColor);
       gimbal1Mat.color.copy(scratchCoreColor);

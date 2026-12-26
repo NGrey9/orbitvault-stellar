@@ -39,17 +39,19 @@ export function TopTelemetryHeader({
   return (
     <header className="telemetry-header">
       <div className="brand-cluster">
-        <div className="brand-badge" aria-hidden="true">
-          <Orbit size={22} />
-        </div>
-        <div className="brand-copy">
-          <div className="brand-title-row">
-            <h1>OrbitVault</h1>
-            <span className="version-tag mono">SOROBAN v23</span>
+        <div className="brand-identity">
+          <div className="brand-badge" aria-hidden="true">
+            <Orbit size={22} />
           </div>
-          <p className="brand-subtitle">
-            AI Agent Policy Treasury &amp; SHA-256 x402 Delivery Escrow
-          </p>
+          <div className="brand-copy">
+            <div className="brand-title-row">
+              <h1>OrbitVault</h1>
+              <span className="version-tag mono">SOROBAN v23</span>
+            </div>
+            <p className="brand-subtitle">
+              AI Agent Policy Treasury &amp; SHA-256 x402 Delivery Escrow
+            </p>
+          </div>
         </div>
 
         <div className="network-pill-wrap">
@@ -91,7 +93,7 @@ export function TopTelemetryHeader({
           <strong className="kpi-value mono">{formatXlm(vault.availableStroops)}</strong>
         </div>
         <div className="kpi-card kpi-escrow">
-          <span className="kpi-label">RESERVED ESCROWS</span>
+          <span className="kpi-label">ESCROWED</span>
           <strong className="kpi-value mono">{formatXlm(vault.reservedStroops)}</strong>
         </div>
       </div>

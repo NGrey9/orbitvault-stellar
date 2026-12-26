@@ -165,9 +165,17 @@ summary:focus-visible {
   flex-wrap: wrap;
 }
 
+.brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
 .brand-badge {
   width: 42px;
   height: 42px;
+  flex-shrink: 0;
   border-radius: 11px;
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(16, 185, 129, 0.14));
   border: 1px solid rgba(56, 189, 248, 0.42);
@@ -267,7 +275,8 @@ summary:focus-visible {
   border: 1px solid var(--border-hairline);
   display: flex;
   flex-direction: column;
-  min-width: 132px;
+  justify-content: space-between;
+  min-width: 124px;
 }
 
 .kpi-label {
@@ -275,6 +284,7 @@ summary:focus-visible {
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .kpi-value {
@@ -373,7 +383,8 @@ button:disabled {
 /* Orbital 3D Viewport */
 .orbital-stage {
   position: relative;
-  min-height: 620px;
+  min-height: 600px;
+  max-height: 760px;
   border-radius: var(--radius-lg);
   background:
     radial-gradient(circle at 50% 48%, rgba(56, 189, 248, 0.08), rgba(6, 9, 17, 0.96) 72%),
@@ -715,14 +726,14 @@ button:disabled {
 .selector-grid,
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: 1fr;
+  gap: 6px;
 }
 
 .agent-tile,
 .service-tile {
   text-align: left;
-  padding: 9px 10px;
+  padding: 8px 11px;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-hairline);
   background: rgba(6, 9, 17, 0.66);
@@ -730,7 +741,7 @@ button:disabled {
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   transition: border-color 0.14s ease, background 0.14s ease;
 }
 
@@ -1641,11 +1652,118 @@ button:disabled {
 
 @media (max-width: 680px) {
   .app-shell {
+    padding: 10px;
+    overflow-x: clip;
+  }
+  .telemetry-header {
     padding: 12px;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-title-row h1 {
+    font-size: 1.08rem;
+  }
+  .brand-subtitle {
+    font-size: 0.72rem;
+  }
+  .network-pill-wrap {
+    margin-left: 0;
+  }
+  .mission-hero-grid > *,
+  .mission-dock-grid > *,
+  .deck-card,
+  .orbital-stage {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .orbital-stage {
+    min-height: 400px;
+    max-height: none;
+  }
+  .orbital-hud-top {
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .orbital-hud-title {
+    font-size: 0.64rem;
+    padding: 4px 8px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .hud-chip {
+    font-size: 0.62rem;
+    padding-left: 6px;
+  }
+  .orbital-hud-actions {
+    gap: 6px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .orbital-legend {
+    font-size: 0.62rem;
+    gap: 7px;
+    padding: 4px 7px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .legend-item {
+    white-space: nowrap;
+    gap: 4px;
+  }
+  .btn-ghost-xs {
+    padding: 4px 7px;
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+  .orbital-hud-bottom {
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 10px;
+  }
+  .hud-entity-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-right: 22px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+  }
+  .hud-entity-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .hud-pill {
+    flex-shrink: 0;
+    max-width: 100%;
+    padding: 4px 8px;
+    font-size: 0.68rem;
   }
   .selector-grid,
   .service-grid,
   .action-row-2col {
     grid-template-columns: 1fr;
+  }
+  .kpi-cluster {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    align-items: stretch;
+  }
+  .kpi-card {
+    min-width: 0;
+    padding: 6px 8px;
+  }
+  .kpi-label {
+    font-size: 0.6rem;
+  }
+  .kpi-value {
+    font-size: 0.84rem;
   }
 }
